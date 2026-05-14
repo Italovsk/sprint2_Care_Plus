@@ -1,0 +1,53 @@
+:root {
+    --cp-blue: #0072bc;
+    --cp-bg: #f8f9fa;
+}
+
+body {
+    background-color: var(--cp-bg);
+    font-family: 'Segoe UI', sans-serif;
+}
+
+.bg-careplus {
+    background-color: var(--cp-blue) !important;
+}
+
+.text-careplus {
+    color: var(--cp-blue);
+}
+
+.btn-careplus {
+    background-color: var(--cp-blue);
+    color: white;
+    font-weight: 600;
+}
+
+.btn-careplus:hover {
+    background-color: #005a96;
+    color: white;
+}
+
+.nav-pills .nav-link {
+    color: white;
+}
+
+.nav-pills .nav-link.active {
+    background-color: white !important;
+    color: var(--cp-blue) !important;
+    box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+}
+
+.calendar-table td {
+    padding: 20px;
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+.calendar-table td:hover {
+    background-color: #eef6ff;
+}
+
+.btn-cadastro {
+    border: 1px solid white;
+    margin-left: 10px;
+}
