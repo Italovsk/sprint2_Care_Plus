@@ -51,3 +51,52 @@ body {
     border: 1px solid white;
     margin-left: 10px;
 }
+.skin-item {
+    width: 70px;
+    height: 70px;
+    cursor: pointer;
+    transition: transform 0.2s;
+    border: 3px solid transparent;
+    padding: 2px;
+    border-radius: 50%;
+}
+
+.skin-item img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.skin-item.active {
+    border-color: #0d6efd; 
+}
+
+.skin-item:hover {
+    transform: scale(1.1);
+}
+
+
+.speech-bubble {
+    background: #f0f7ff;
+    border: 1px solid #cce3ff;
+    border-radius: 15px;
+    padding: 15px;
+    position: relative;
+    display: inline-block;
+}
+
+.speech-bubble::after {
+    content: '';
+    position: absolute;
+    top: -10px;
+    left: 20px;
+    border-width: 0 10px 10px;
+    border-style: solid;
+    border-color: #f0f7ff transparent;
+}
+
+
+#main-mascot {
+    max-height: 400px;
+    border-radius: 20px;
+}

@@ -17,3 +17,55 @@ document.addEventListener('DOMContentLoaded', function() {
         });
     }
 });
+
+document.addEventListener('DOMContentLoaded', function() {
+  
+    const skinItems = document.querySelectorAll('.skin-item');
+  
+    const mainMascot = document.getElementById('main-mascot');
+
+  
+    skinItems.forEach(function(item) {
+        item.addEventListener('click', function() {
+            
+           
+            skinItems.forEach(function(el) {
+                el.classList.remove('active');
+            });
+
+           
+            this.classList.add('active');
+
+           
+            const novaImagem = this.querySelector('img').getAttribute('src');
+
+           
+            mainMascot.setAttribute('src', novaImagem);
+        });
+    });
+});
+
+document.addEventListener('DOMContentLoaded', function() {
+    const skinItems = document.querySelectorAll('.skin-item');
+    const mainMascot = document.getElementById('main-mascot');
+
+  
+    const skinSalva = localStorage.getItem('mascoteSkin');
+    if (skinSalva) {
+        mainMascot.setAttribute('src', skinSalva);
+        
+    }
+
+    skinItems.forEach(function(item) {
+        item.addEventListener('click', function() {
+            skinItems.forEach(el => el.classList.remove('active'));
+            this.classList.add('active');
+            
+            const novaImagem = this.querySelector('img').getAttribute('src');
+            mainMascot.setAttribute('src', novaImagem);
+
+        
+            localStorage.setItem('mascoteSkin', novaImagem);
+        });
+    });
+});
