@@ -106,7 +106,7 @@ body {
     border-color: #0d6efd;
 }
 
-/* Estilo para garantir que o ícone do mascote fique redondo na notificação se o browser suportar */
+
 #main-mascot {
     transition: all 0.3s ease;
 }

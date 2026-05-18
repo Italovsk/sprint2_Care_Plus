@@ -69,7 +69,7 @@ document.addEventListener('DOMContentLoaded', function() {
         });
     });
 });
-// 1. Função para pedir permissão ao usuário
+// 1.
 function solicitarPermissao() {
     if (!("Notification" in window)) {
         alert("Este navegador não suporta notificações de desktop.");
@@ -83,17 +83,17 @@ function solicitarPermissao() {
     });
 }
 
-// Função principal para enviar o Push e atualizar o Log
+
 function enviarPush(tipo) {
     if (Notification.permission !== "granted") {
         alert("Por favor, ative as notificações primeiro.");
         return;
     }
 
-    // Busca o mascote atual
+  
     const mascotImg = document.getElementById('main-mascot').src;
     
-    // Pega o nome que o usuário digitou (se estiver vazio, usa "Mascote")
+   
     let nomeMascote = document.getElementById('mascot-name').value;
     if (nomeMascote.trim() === "") {
         nomeMascote = "Seu Mascote";
@@ -102,9 +102,9 @@ function enviarPush(tipo) {
     let titulo = "";
     let mensagem = "";
     let icone = mascotImg;
-    let textoDoLog = ""; // Variável para o log
+    let textoDoLog = ""; 
 
-    // Define o conteúdo baseado no tipo
+  
     switch(tipo) {
         case 'consulta':
             titulo = "Care Plus: Lembrete de Consulta";
@@ -123,7 +123,7 @@ function enviarPush(tipo) {
             break;
     }
 
-    // Dispara a Notificação do Navegador
+  
     const notification = new Notification(titulo, {
         body: mensagem,
         icon: icone
@@ -134,25 +134,24 @@ function enviarPush(tipo) {
         this.close();
     };
 
-    // --- NOVA LÓGICA: ATUALIZAR O LOG DE ATIVIDADES ---
+  
     
-    // Pega a lista do HTML
+  
     const logList = document.getElementById('log-list');
     
-    // Pega a hora e minuto exatos do clique
+   
     const agora = new Date();
     const horaFormatada = agora.getHours().toString().padStart(2, '0') + ':' + agora.getMinutes().toString().padStart(2, '0');
     
-    // Cria um novo item de lista (<li>)
+   
     const novoItem = document.createElement('li');
-    // Adiciona as classes do Bootstrap e uma cor verde/sucesso para dar destaque visual ao que é novo
+   
     novoItem.className = 'py-1 border-bottom text-success fw-bold'; 
     novoItem.innerHTML = `<strong>Hoje ${horaFormatada}:</strong> ${textoDoLog}`;
     
-    // Insere o novo item no TOPO da lista
+   
     logList.insertBefore(novoItem, logList.firstChild);
 
-    // Opcional: Para a lista não ficar gigante, remove o último item se passar de 5 atividades
     if (logList.children.length > 5) {
         logList.removeChild(logList.lastChild);
     }
